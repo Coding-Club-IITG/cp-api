@@ -1,13 +1,13 @@
-# @ronits2407/cp-api 🏆
+# @coding-club-iitg/cp-api 🏆
 
 > One unified, fault-tolerant SDK to fetch contests, user profiles, problem content, submissions, and analytics from major competitive programming platforms.
 
-[![npm version](https://img.shields.io/npm/v/@ronits2407/cp-api.svg?style=flat)](https://www.npmjs.com/package/@ronits2407/cp-api)
+[![npm version](https://img.shields.io/npm/v/@coding-club-iitg/cp-api.svg?style=flat)](https://www.npmjs.com/package/@coding-club-iitg/cp-api)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Scraping and aggregating competitive programming data is notoriously fragmented. Codeforces has a clean REST API, LeetCode requires GraphQL, and AtCoder lacks a reliable official API.
 
-**`@ronits2407/cp-api` abstracts all this pain away.** It provides a single, robust, and highly configurable TypeScript API replacing hundreds of lines of scraping code with single-line, declarative commands.
+**`@coding-club-iitg/cp-api` abstracts all this pain away.** It provides a single, robust, and highly configurable TypeScript API replacing hundreds of lines of scraping code with single-line, declarative commands.
 
 ## ✨ Features
 
@@ -23,11 +23,7 @@ Scraping and aggregating competitive programming data is notoriously fragmented.
 ## 📦 Installation
 
 ```bash
-npm install @ronits2407/cp-api
-# or
-yarn add @ronits2407/cp-api
-# or
-pnpm add @ronits2407/cp-api
+npm install @coding-club-iitg/cp-api
 ```
 
 ## 🛠️ Configuration
@@ -35,7 +31,7 @@ pnpm add @ronits2407/cp-api
 Configure the SDK globally. It uses deep-merging, so you only need to specify what you want to change:
 
 ```typescript
-import { cp } from "@ronits2407/cp-api";
+import { cp } from "@coding-club-iitg/cp-api";
 
 cp.configure({
   rateLimit: {

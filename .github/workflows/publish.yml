@@ -1,35 +1,48 @@
-name: Publish Package to npmjs
+name: Publish cp-api to npm
 
 on:
   push:
     tags:
-      - "v*" # Push events to matching v*, i.e. v1.0, v20.15.10
+      - "v*"
+
+concurrency:
+  group: publish-cp-api
+  cancel-in-progress: false
 
 jobs:
   build-and-publish:
+    if: github.repository == 'Coding-Club-IITG/cp-api'
     runs-on: ubuntu-latest
     environment: CI
+    timeout-minutes: 10
 
     permissions:
       contents: read
+      id-token: write
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: "20.x"
+          node-version: "24.x"
           registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+
+      - name: Verify package and release tag
+        run: |
+          test "$(node -p "require('./package.json').name")" = "@coding-club-iitg/cp-api"
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Check and build package
         run: npm run release:check
 
-      - name: Publish to npm
-        run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish with npm trusted publishing
+        run: npm publish --access public --provenance --ignore-scripts
